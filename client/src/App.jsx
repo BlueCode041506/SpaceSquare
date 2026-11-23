@@ -4,11 +4,13 @@ import Header from './components/Header.jsx';
 import Home from './views/Home.jsx';
 import About from './views/About.jsx';
 import AddItem from './views/AddItem.jsx';
-import { items as initialItems } from './data.js';
+import { loadItems } from './api';
 import './App.css';
   
 export default function App(){
-  const[items, setItems] = useState(initialItems);
+  const[items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+const [error, setError] = useState('');
   const [selectedCategory, setSelectedCategory]= useState(() => {
     return localStorage.getItem('lastFilter') ||'';
 });
@@ -18,6 +20,12 @@ export default function App(){
   useEffect(() => {
     localStorage.setItem('favorites', JSON.stringify(favoriteIds));
   }, [favoriteIds]);
+  useEffect(() => {
+loadItems()
+.then(data => setItems(data))
+.catch(err => setError(err.message))
+.finally(() => setLoading(false));
+}, []);
   function handleCategoryChange(event){
     const choice = event.target.value;
     setSelectedCategory(choice);
@@ -37,6 +45,8 @@ export default function App(){
   return(
     <>
     <Header />
+    {loading && <p>Loading squares...</p>}
+    {error && <p>{error}</p>}
     <Routes>
       <Route path="/" element={<Home selectedCategory={selectedCategory} onCategoryChange={handleCategoryChange} items={filteredItems} favoriteIds={favoriteIds} onToggleFavorite={handleToggleFavorite} />} />
       <Route path="/about" element={<About />} />
