@@ -1,0 +1,48 @@
+###Get all items
+
+GET http://localhost:3000/api/items
+
+###Get one item
+
+GET http://localhost:3000/api/items/12
+
+###Create an item
+
+POST http://localhost:3000/api/items
+Content-Type: application/json
+
+{
+"Name": "Test Square",
+"Text": "Made with the REST Client",
+"catagory": "Squalian",
+"desc": "A test square.",
+"image": "images/Icon.png",
+"date": "11/30/26",
+"score": "10"
+}
+
+###Update item
+
+PUT http://localhost:3000/api/items/12
+Content-Type: application/json
+
+{
+"Name": "Updated Square",
+"Text": "Changed with PUT",
+"catagory": "Squalian",
+"desc": "An updated square.",
+"image": "images/Icon.png",
+"date": "11/30/26",
+"score": "9"
+}
+
+###delete an item
+DELETE http://localhost:3000/api/items/13
+
+###Get missing item (404)
+
+GET http://localhost:3000/api/items/999
+
+###Delete missing item (404)
+
+DELETE http://localhost:3000/api/items/999
