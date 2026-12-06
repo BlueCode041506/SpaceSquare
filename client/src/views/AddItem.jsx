@@ -1,13 +1,13 @@
+import { createItem } from '../api';
 import { useState } from 'react';
 export default function AddItem({onAddItem}){
 const[name, setName] = useState('');
 const[text, setText]=useState('');
 const [desc, setDesc] = useState('');
 const[category, setCategory] = useState('Squalian');
-function handleSubmit(event) {
+async function handleSubmit(event) {
 event.preventDefault();
 const newItem = {
-id: Date.now(),
 Name: name,
 Text: text,
 catagory: category,
@@ -16,7 +16,13 @@ image: "/images/Icon.png",
 date: "11/18/26",
 score: "New!"
 }
-onAddItem(newItem);
+try {
+const created = await createItem(newItem);
+onAddItem(created);
+} catch (err) {
+console.error(err);
+alert("Could not add the item. Is the server running?");
+}
 };
 
 
