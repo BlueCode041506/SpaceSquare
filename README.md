@@ -59,3 +59,25 @@ If you want to hear about space circles go to NASA's web page.
 - added a filter
 - added a favorites mechanism 
 - applied local storage to both filter and favorites
+## Project Description
+- Space Squares, I'm not gonna lie, was made up in the moment cause I couldn't think of what I wanted to make. 
+It's a gag site thats a spoof of square space where I try my best to come up with a bit in ms paint with square aliens and 
+planets. I did come upwith a better idea mid semester but I was too deep into this to convert it.
+Square space serves no functional purpose aside from showing that I now know how to make a website.
+## Features
+- space square uses react funtionality to filter items, implment a favorites system with local storage and add items to the home page.
+## Technology
+- space square uses React, Typescript, Vite, Node.js, Express, CORS, GitHub and Render in it's functionality
+## Local Setup
+- to run space square locally, downlad the files and in the termainal run both npm run dev(in client) and npm start (in server)
+## API End points
+- GET /api/health: checks it the server is alive. Returns {"status":"ok"}
+- GET /api/items
+- GET /api/items/:id:
+- POST /api/items: creates a new Item. The serverpicks the id. Returns 404 if it doesn't exist.
+- PUT /api/items/:id:
+- DELETE /api/items/:id: removes an item. Returns 404 if it doesnt exist.
+## Deployment
+- its not set on my computer so the site uses localhost:3000. On Render the site holds the live API address.
+## Known limition 
+- The API keeps its item and array in memeory and not a database so anyhting added only lasts so long as the server is up.
