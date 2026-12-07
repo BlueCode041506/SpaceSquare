@@ -10,7 +10,7 @@ import './App.css';
 export default function App(){
   const[items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
-const [error, setError] = useState('');
+  const [error, setError] = useState('');
   const [selectedCategory, setSelectedCategory]= useState(() => {
     return localStorage.getItem('lastFilter') ||'';
 });
